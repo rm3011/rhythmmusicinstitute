@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     'carnatic vocal classes near me',
     'best music school in Chennai',
     'music academy Tambaram',
+    'music class Tambaram',
     'piano lessons Chennai',
     'guitar lessons Tambaram',
     'carnatic music classes',
