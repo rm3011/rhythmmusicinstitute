@@ -1,23 +1,6 @@
 'use client'
 
-import { Phone, Calendar, Clock, CheckCircle, ArrowRight } from 'lucide-react'
-import { lazy, Suspense } from 'react'
-import Link from 'next/link'
-
-// Lazy load Header and Footer
-const Header = lazy(() => import('../components/Header').then(mod => ({ default: mod.default })))
-const Footer = lazy(() => import('../components/Footer').then(mod => ({ default: mod.default })))
-
-function LoadingFallback() {
-  return (
-    <div className="min-h-screen bg-black">
-      <div className="h-20 bg-black/50 animate-pulse" />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="h-96 bg-white/5 rounded-2xl animate-pulse" />
-      </div>
-    </div>
-  )
-}
+import { Phone, Clock, CheckCircle, ArrowRight } from 'lucide-react'
 
 export default function RegisterPage() {
   const phoneNumber = '+918754727711'
@@ -33,9 +16,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <main className="min-h-screen bg-black">
-        <Header />
+    <main className="min-h-screen bg-black">
         
         <section className="relative pt-32 pb-12 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,191,36,0.05),transparent_50%)]" />
@@ -90,7 +71,7 @@ export default function RegisterPage() {
 
             <button
               onClick={handleCallClick}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-yellow-400 text-black font-bold text-lg rounded-xl hover:bg-yellow-300 transition-all shadow-lg hover:shadow-yellow-400/25"
+                className="brand-button inline-flex items-center gap-3 px-8 py-4 font-bold text-lg rounded-xl"
             >
               <Phone size={20} />
               Call Now: +91 87547 27711
@@ -131,7 +112,6 @@ export default function RegisterPage() {
             </div>
           </div>
         </div>
-      </main>
-    </Suspense>
+    </main>
   )
 }

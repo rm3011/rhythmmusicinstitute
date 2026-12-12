@@ -87,15 +87,17 @@ export default function PerformancesSection() {
     fetchVideos()
   }, [fetchVideos])
 
+  const performanceGridColumns = ['', 'lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4'][Math.min(videos.length, 4)]
+
   if (loading) {
     return (
-      <section className="relative py-32 overflow-hidden bg-black">
+      <section className="section-space blue-depth relative overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="h-12 w-64 bg-white/5 rounded-lg mx-auto mb-4 animate-pulse" />
             <div className="h-6 w-96 bg-white/5 rounded-lg mx-auto animate-pulse" />
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="rounded-xl overflow-hidden bg-white/5">
                 <div className="aspect-video bg-white/10 animate-pulse" />
@@ -116,7 +118,7 @@ export default function PerformancesSection() {
   }
 
   return (
-    <section className="relative py-32 overflow-hidden bg-black">
+    <section className="section-space blue-depth relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gray-900/10 to-black pointer-events-none" />
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -125,7 +127,7 @@ export default function PerformancesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-20"
+          className="text-center mb-10 md:mb-14"
         >
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
             Recent{' '}
@@ -139,7 +141,7 @@ export default function PerformancesSection() {
           <div className="piano-line mt-6 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className={`grid sm:grid-cols-2 ${performanceGridColumns} gap-4 md:gap-6`}>
           {videos.map((video, index) => (
             <motion.div
               key={video.id}
@@ -147,10 +149,10 @@ export default function PerformancesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="group cursor-pointer"
+              className="group h-full cursor-pointer"
             >
-              <Link href={`/performances/${video.id}`} prefetch={true}>
-                <div className="relative rounded-xl md:rounded-2xl overflow-hidden bg-white/5 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+              <Link href={`/performances/${video.id}`} prefetch={true} className="block h-full">
+                <div className="relative flex h-full flex-col rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:bg-white/10 hover:border-yellow-400/30 transition-colors duration-300">
                   <div className="relative aspect-video bg-gradient-to-br from-gray-800 to-gray-900">
                     {video.thumbnail && video.thumbnail !== '/images/placeholder-video.jpg' ? (
                       <Image
@@ -184,7 +186,7 @@ export default function PerformancesSection() {
                     </div>
                   </div>
 
-                  <div className="p-3 md:p-4">
+                  <div className="flex flex-1 flex-col p-3 md:p-4">
                     <h3 className="text-sm md:text-base text-white font-semibold mb-2 group-hover:text-yellow-400 transition-colors line-clamp-1">
                       {video.title}
                     </h3>

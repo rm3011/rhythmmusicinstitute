@@ -5,7 +5,6 @@ import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { memo } from 'react'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -18,13 +17,7 @@ export default function Header() {
   ]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Gradient background with blur */}
-      <div className="absolute inset-0 bg-linear-to-b from-black via-black/95 to-transparent backdrop-blur-xl" />
-      
-      {/* Piano key line decoration */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-yellow-400/50 to-transparent" />
-
+    <header className="glass-nav fixed top-0 left-0 right-0 z-50">
       <nav className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -65,7 +58,7 @@ export default function Header() {
             <Link
               href="/register"
               prefetch={true}
-              className="ml-4 px-6 py-2 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-300 transition-all hover:shadow-[0_0_20px_rgba(251,191,36,0.5)]"
+              className="brand-button ml-4 px-6 py-2 font-semibold rounded-lg"
             >
               Enroll Now
             </Link>
@@ -86,7 +79,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="md:hidden absolute left-0 right-0 top-20 bg-black/95 backdrop-blur-xl border-t border-white/10"
+            className="glass-nav-panel md:hidden absolute left-0 right-0 top-20 border-t"
           >
             <div className="px-4 py-6 space-y-3">
               {navItems.map((item) => (
@@ -101,7 +94,7 @@ export default function Header() {
               ))}
               <Link
                 href="/register"
-                className="block px-4 py-3 bg-yellow-400 text-black font-semibold rounded-lg text-center hover:bg-yellow-300 transition-all"
+                className="brand-button block px-4 py-3 text-black font-semibold rounded-lg text-center"
                 onClick={() => setIsOpen(false)}
               >
                 Enroll Now

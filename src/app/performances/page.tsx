@@ -4,8 +4,6 @@ import { motion } from 'framer-motion'
 import { Play, Calendar, Eye, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
 
 interface YouTubeVideo {
   id: string
@@ -48,21 +46,18 @@ export default function PerformancesPage() {
   if (loading) {
     return (
       <main className="min-h-screen bg-black">
-        <Header />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="w-12 h-12 border-4 border-yellow-400/30 border-t-yellow-400 rounded-full animate-spin mx-auto mb-4" />
             <p className="text-white/40">Loading performances...</p>
           </div>
         </div>
-        <Footer />
       </main>
     )
   }
 
   return (
     <main className="min-h-screen bg-black">
-      <Header />
       
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,191,36,0.05),transparent_50%)]" />
@@ -200,7 +195,7 @@ export default function PerformancesPage() {
                 href="https://youtube.com/@yourchannel"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-yellow-400 text-black rounded-xl hover:bg-yellow-300 transition-all"
+                className="brand-button inline-flex items-center gap-2 px-6 py-3 rounded-xl"
               >
                 Visit YouTube Channel
                 <ExternalLink size={16} />
@@ -221,7 +216,7 @@ export default function PerformancesPage() {
             </p>
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-yellow-400 text-black font-semibold rounded-xl hover:bg-yellow-300 transition-all hover:shadow-[0_0_30px_rgba(251,191,36,0.5)]"
+              className="brand-button inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-xl"
             >
               Start Your Journey
               <Play size={18} />

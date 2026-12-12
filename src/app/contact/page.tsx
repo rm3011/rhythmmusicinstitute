@@ -1,11 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Clock, Send, Facebook, Instagram, Youtube, MessageCircle } from 'lucide-react'
-import { useState } from 'react'
+import { Phone, MapPin, Clock, Facebook, Instagram, Youtube, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
 
 export default function ContactPage() {
   const contactInfo = [
@@ -30,13 +27,8 @@ export default function ContactPage() {
     }
   ]
 
-  // Google Maps embed URL without API key (using free embed)
-  const mapEmbedUrl = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d80.11258933693367!3d12.926712471556273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f1f8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin`
-
   return (
     <main className="min-h-screen bg-black">
-      <Header />
-      
       {/* Hero Section */}
       <section className="relative pt-32 pb-12 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,191,36,0.05),transparent_50%)]" />
@@ -54,7 +46,7 @@ export default function ContactPage() {
               </span>
             </h1>
             <p className="text-base md:text-xl text-white/60 max-w-3xl mx-auto px-4">
-              Have questions? We'd love to hear from you. Reach out and let's make music together
+              Have questions? We&apos;d love to hear from you. Reach out and let&apos;s make music together
             </p>
             <div className="piano-line mt-6 mx-auto w-24 h-px bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
           </motion.div>

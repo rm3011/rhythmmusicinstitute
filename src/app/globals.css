@@ -1,14 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  --color-yellow-200: #dce5fc;
+  --color-yellow-300: #a5b9ef;
+  --color-yellow-400: #7189c4;
+  --color-yellow-500: #5b77bf;
+  --color-yellow-600: #435d9c;
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    color-scheme: dark;
+    --brand-primary: #7189c4;
+    --brand-primary-soft: #a5b9ef;
+    --brand-primary-deep: #435d9c;
+    --background: #090a0d;
+    --foreground: #f7f8fb;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 0 0% 100%;
+    --background: #090a0d;
+    --foreground: #f7f8fb;
   }
 
   html {
@@ -16,12 +28,28 @@
   }
 
   body {
+    background: var(--background);
+    color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    color: #090a0d;
+    background: var(--brand-primary-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary-soft);
+    outline-offset: 3px;
   }
 }
 
 @layer utilities {
+  .section-space {
+    padding-block: 4rem;
+  }
+
   .piano-key-pattern {
     background-image: repeating-linear-gradient(90deg, 
       transparent,
@@ -47,13 +75,110 @@
     transform: translateX(-50%);
     width: 100px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #fbbf24, #fff, #fbbf24, transparent);
+    background: linear-gradient(90deg, transparent, var(--brand-primary-deep), var(--brand-primary-soft), #fff, var(--brand-primary-soft), transparent);
+    filter: drop-shadow(0 0 8px rgba(113, 137, 196, 0.55));
   }
 
   .glass-morphism {
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (min-width: 640px) {
+  .section-space {
+    padding-block: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-space {
+    padding-block: 5.5rem;
+  }
+}
+
+.glass-nav {
+  position: relative;
+  background: rgba(8, 10, 15, 0.56);
+  border-bottom: 1px solid rgba(165, 185, 239, 0.14);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+
+.glass-nav::after {
+  position: absolute;
+  right: 7%;
+  bottom: 0;
+  left: 7%;
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(165, 185, 239, 0.32), transparent);
+  pointer-events: none;
+}
+
+.glass-nav-panel {
+  background: rgba(8, 10, 15, 0.78);
+  border-color: rgba(165, 185, 239, 0.14);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+
+.blue-depth {
+  background-color: #090a0d;
+  background-image:
+    radial-gradient(ellipse at 82% 18%, rgba(67, 93, 156, 0.19), transparent 43%),
+    linear-gradient(145deg, #0d1018 0%, #090a0d 62%, #0c0e14 100%);
+}
+
+.blue-depth-reverse {
+  background-color: #090a0d;
+  background-image:
+    radial-gradient(ellipse at 12% 55%, rgba(67, 93, 156, 0.2), transparent 46%),
+    linear-gradient(35deg, #0c0f17 0%, #090a0d 64%, #0b0d13 100%);
+}
+
+.hero-blue-light {
+  background: radial-gradient(ellipse at 75% 42%, rgba(113, 137, 196, 0.16), transparent 42%);
+}
+
+.brand-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(112deg, #435d9c 0%, #7189c4 48%, #a5b9ef 100%);
+  color: #090a0d;
+  box-shadow: 0 8px 24px rgba(67, 93, 156, 0.3);
+  transition: box-shadow 220ms ease, filter 220ms ease;
+}
+
+.brand-button::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 58%;
+  content: '';
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-180%) skewX(-20deg);
+  transition: transform 650ms ease;
+  pointer-events: none;
+}
+
+.brand-button:hover {
+  filter: saturate(1.12);
+  box-shadow: 0 0 30px rgba(113, 137, 196, 0.48);
+}
+
+.brand-button:hover::after {
+  transform: translateX(250%) skewX(-20deg);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    background: rgba(8, 10, 15, 0.94);
+  }
+
+  .glass-nav-panel {
+    background: rgba(8, 10, 15, 0.98);
   }
 }
 
@@ -80,4 +205,15 @@
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .brand-button,
+  .brand-button::after {
+    transition: none;
+  }
 }

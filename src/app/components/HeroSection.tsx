@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react'
 
 export default function HeroSection() {
-  const [windowWidth, setWindowWidth] = useState<number>(1024)
   const [mounted, setMounted] = useState(false)
   const [pressedKey, setPressedKey] = useState<string | null>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
@@ -21,55 +20,52 @@ export default function HeroSection() {
   // Initialize Audio Context with proper typing
   const initAudio = useCallback(() => {
     if (!audioContextRef.current) {
-      audioContextRef.current = new (window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)()
-    }
-    if (audioContextRef.current.state === 'suspended') {
-      audioContextRef.current.resume()
+      const AudioContextConstructor = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!AudioContextConstructor) return null
+      audioContextRef.current = new AudioContextConstructor()
     }
     return audioContextRef.current
   }, [])
 
   // Play piano note with realistic envelope
-  const playNote = useCallback((note: string, octave: number = 4, keyId: string) => {
+  const playNote = useCallback(async (note: string, octave: number = 4, keyId: string) => {
     try {
-      const audioContext = initAudio()
       const frequency = noteFrequencies[note]
-      
       if (!frequency) return
 
-      // Show key press animation
       setPressedKey(keyId)
       setTimeout(() => setPressedKey(null), 150)
 
-      // Create oscillator and gain nodes for realistic piano sound
+      const audioContext = initAudio()
+      if (!audioContext) return
+      if (audioContext.state !== 'running') {
+        await audioContext.resume()
+      }
+      if (audioContext.state !== 'running') return
+
       const oscillator = audioContext.createOscillator()
       const gainNode = audioContext.createGain()
       const filterNode = audioContext.createBiquadFilter()
       
-      // Set oscillator type for piano-like sound (using triangle wave for softer tone)
       oscillator.type = 'triangle'
       oscillator.frequency.value = frequency * (octave === 4 ? 1 : octave === 3 ? 0.5 : 2)
       
-      // Add filter for more realistic piano timbre
       filterNode.type = 'lowpass'
-      filterNode.frequency.value = 2000
-      filterNode.Q.value = 2
+      filterNode.frequency.value = 2800
+      filterNode.Q.value = 0.8
       
-      // Create volume envelope (attack, decay, sustain, release)
       const now = audioContext.currentTime
       gainNode.gain.setValueAtTime(0, now)
-      gainNode.gain.linearRampToValueAtTime(0.3, now + 0.01) // Quick attack
-      gainNode.gain.exponentialRampToValueAtTime(0.1, now + 0.2) // Decay to sustain
-      gainNode.gain.exponentialRampToValueAtTime(0.00001, now + 1.5) // Release
+      gainNode.gain.linearRampToValueAtTime(0.42, now + 0.015)
+      gainNode.gain.exponentialRampToValueAtTime(0.16, now + 0.2)
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 1.35)
       
-      // Connect nodes
       oscillator.connect(filterNode)
       filterNode.connect(gainNode)
       gainNode.connect(audioContext.destination)
       
-      // Start and stop the sound
       oscillator.start()
-      oscillator.stop(audioContext.currentTime + 1.5)
+      oscillator.stop(now + 1.4)
       
     } catch (error) {
       console.error('Error playing note:', error)
@@ -103,47 +99,11 @@ export default function HeroSection() {
     }))
   }, [])
 
-  const keySize = useMemo(() => {
-    if (!mounted) {
-      return { white: 'w-16 h-72', black: 'w-10 h-52', blackMargin: 40 }
-    }
-    if (windowWidth < 640) {
-      return { white: 'w-8 h-32', black: 'w-5 h-24', blackMargin: 24 }
-    }
-    if (windowWidth < 1024) {
-      return { white: 'w-12 h-48', black: 'w-8 h-36', blackMargin: 32 }
-    }
-    return { white: 'w-16 h-72', black: 'w-10 h-52', blackMargin: 40 }
-  }, [mounted, windowWidth])
-
-  const whiteKeyCount = useMemo(() => {
-    if (!mounted) return 14
-    return windowWidth < 640 ? 8 : windowWidth < 1024 ? 10 : 14
-  }, [mounted, windowWidth])
-
-  const blackKeyCount = useMemo(() => {
-    if (!mounted) return 10
-    return windowWidth < 640 ? 5 : windowWidth < 1024 ? 7 : 10
-  }, [mounted, windowWidth])
-
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
-    setWindowWidth(window.innerWidth)
-    
-    let timeoutId: NodeJS.Timeout
-    const handleResize = () => {
-      clearTimeout(timeoutId)
-      timeoutId = setTimeout(() => {
-        setWindowWidth(window.innerWidth)
-      }, 100)
-    }
-
-    window.addEventListener('resize', handleResize)
 
     return () => {
-      window.removeEventListener('resize', handleResize)
-      clearTimeout(timeoutId)
       if (audioContextRef.current) {
         audioContextRef.current.close()
       }
@@ -152,10 +112,10 @@ export default function HeroSection() {
 
   if (!mounted) {
     return (
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 w-full">
+      <section className="relative min-h-screen flex items-start justify-center overflow-hidden bg-black">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 md:pt-8 pb-12 md:pb-16 w-full">
           <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div className="order-2 lg:order-1 text-center lg:text-left">
+            <div className="order-1 lg:order-1 text-center lg:text-left">
               <div className="h-8 w-48 bg-white/5 rounded-full mx-auto lg:mx-0 mb-8 animate-pulse" />
               <div className="h-20 w-full bg-white/5 rounded-lg mb-6 animate-pulse" />
               <div className="h-12 w-3/4 bg-white/5 rounded-lg mb-8 animate-pulse" />
@@ -164,11 +124,11 @@ export default function HeroSection() {
                 <div className="h-12 w-40 bg-white/5 rounded-xl animate-pulse" />
               </div>
             </div>
-            <div className="order-1 lg:order-2 w-full">
+            <div className="order-2 lg:order-2 w-full">
               <div className="relative max-w-md lg:max-w-none mx-auto">
-                <div className="flex justify-center">
-                  {[...Array(8)].map((_, i) => (
-                    <div key={i} className="w-12 h-48 bg-white/5 rounded-t-lg mx-px animate-pulse" />
+                <div className="flex h-40 sm:h-48 lg:h-56 w-full max-w-[620px] mx-auto">
+                  {[...Array(14)].map((_, i) => (
+                    <div key={i} className="min-w-0 flex-1 border-r border-white/10 bg-white/5 animate-pulse" />
                   ))}
                 </div>
               </div>
@@ -180,9 +140,10 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-start justify-center overflow-hidden">
       <div className="absolute inset-0 piano-key-pattern opacity-30 pointer-events-none" />
       <div className="absolute inset-0 bg-linear-to-b from-black via-black/90 to-black pointer-events-none" />
+      <div className="hero-blue-light absolute inset-0 pointer-events-none" />
       <div className="absolute inset-0 opacity-20 pointer-events-none bg-radial-gradient from-yellow-400/10 via-transparent to-transparent" />
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -210,14 +171,14 @@ export default function HeroSection() {
         ))}
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 md:pt-8 pb-12 md:pb-16 w-full">
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="order-2 lg:order-1 text-center lg:text-left"
+            className="order-1 lg:order-1 text-center lg:text-left"
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -262,13 +223,12 @@ export default function HeroSection() {
                 href="/register"
                 prefetch={true}
                 
-                className="group relative px-6 md:px-8 py-3 md:py-4 bg-yellow-400 text-black font-semibold rounded-xl md:rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(251,191,36,0.5)] text-sm md:text-base"
+                className="brand-button group relative px-6 md:px-8 py-3 md:py-4 font-semibold rounded-xl md:rounded-2xl text-sm md:text-base"
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   Start Your Journey
                   <ArrowRight className="group-hover:translate-x-2 transition-transform" size={16} />
                 </span>
-                <div className="absolute inset-0 bg-linear-to-r from-yellow-400 to-yellow-300 opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
 
               <Link
@@ -306,32 +266,26 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="order-1 lg:order-2 w-full mt-8 lg:mt-0"
+            className="order-2 lg:order-2 w-full mt-8 lg:mt-0"
           >
-            <div className="relative max-w-md lg:max-w-none mx-auto">
+            <div className="relative w-full max-w-[620px] mx-auto px-2">
               {/* White Keys */}
-              <div className="flex justify-center px-2 sm:px-4">
-                {[...Array(whiteKeyCount)].map((_, i) => {
+              <div className="relative flex h-40 sm:h-48 lg:h-56 w-full overflow-hidden rounded-t-xl border-x border-t border-white/15 bg-[#12151c] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+              <div className="flex h-full w-full">
+                {[...Array(14)].map((_, i) => {
                   const { note, octave, id } = getWhiteKeyNote(i)
                   const isPressed = pressedKey === id
                   
                   return (
-                    <motion.div
+                    <motion.button
                       key={id}
+                      type="button"
+                      aria-label={`Play ${note}${octave}`}
                       onClick={() => playNote(note, octave, id)}
-                      animate={{
-                        y: isPressed ? 4 : [0, -5, 0],
-                      }}
-                      transition={{
-                        y: isPressed 
-                          ? { duration: 0.05 }
-                          : { duration: 3, delay: i * 0.1, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }
-                      }}
+                      animate={{ y: isPressed ? 3 : 0 }}
+                      transition={{ duration: 0.06 }}
                       className={`
-                        ${keySize.white} 
-                        rounded-t-lg 
-                        mx-px 
-                        relative 
+                        relative h-full min-w-0 flex-1 border-r border-[#cbd0da] p-0
                         group 
                         cursor-pointer
                         transition-shadow
@@ -343,7 +297,7 @@ export default function HeroSection() {
                       `}
                     >
                       <div className={`
-                        absolute inset-0 rounded-t-lg transition-opacity duration-75
+                        pointer-events-none absolute inset-0 rounded-t-lg transition-opacity duration-75
                         ${isPressed 
                           ? 'bg-yellow-400/30' 
                           : 'bg-linear-to-t from-yellow-400/0 via-yellow-400/0 to-yellow-400/10 opacity-0 group-hover:opacity-100'
@@ -352,46 +306,32 @@ export default function HeroSection() {
                       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity font-mono">
                         {note}
                       </div>
-                    </motion.div>
+                    </motion.button>
                   )
                 })}
               </div>
 
               {/* Black Keys */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 flex justify-center px-1 sm:px-2 md:px-4">
-                {[...Array(blackKeyCount)].map((_, i) => {
-                  let marginLeft = keySize.blackMargin
-                  if (windowWidth < 640 && i % 2 === 1) marginLeft = 16
-                  else if (windowWidth < 640 && i % 2 === 0) marginLeft = 24
-                  else if (windowWidth < 1024 && i % 2 === 1) marginLeft = 20
-                  else if (windowWidth < 1024 && i % 2 === 0) marginLeft = 32
-                  else if (i % 2 === 1) marginLeft = 24
-                  else marginLeft = 40
-                  
-                  if (windowWidth < 640 && i > 4) return null
-                  
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-full">
+                {[...Array(10)].map((_, i) => {
                   const { note, octave, id } = getBlackKeyNote(i)
                   const isPressed = pressedKey === id
+                  const octaveIndex = Math.floor(i / 5)
+                  const notePosition = [1, 2, 4, 5, 6][i % 5]
+                  const width = (0.62 / 14) * 100
+                  const left = ((octaveIndex * 7 + notePosition) / 14) * 100 - width / 2
                   
                   return (
-                    <motion.div
+                    <motion.button
                       key={id}
+                      type="button"
+                      aria-label={`Play ${note}${octave}`}
                       onClick={() => playNote(note, octave, id)}
-                      animate={{
-                        y: isPressed ? 3 : [0, -3, 0],
-                      }}
-                      transition={{
-                        y: isPressed 
-                          ? { duration: 0.05 }
-                          : { duration: 2, delay: i * 0.15, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }
-                      }}
+                      animate={{ y: isPressed ? 3 : 0 }}
+                      transition={{ duration: 0.06 }}
                       className={`
-                        ${keySize.black} 
-                        rounded-t-lg 
-                        mx-1 
-                        sm:mx-2 
-                        md:mx-3 
-                        relative 
+                        pointer-events-auto absolute top-0 z-10 h-[62%]
+                        rounded-b-md border-x border-b border-black p-0
                         group 
                         cursor-pointer
                         transition-shadow
@@ -401,10 +341,10 @@ export default function HeroSection() {
                           : 'bg-linear-to-b from-gray-900 to-black hover:from-gray-800 hover:to-gray-900'
                         }
                       `}
-                      style={{ marginLeft }}
+                      style={{ left: `${left}%`, width: `${width}%` }}
                     >
                       <div className={`
-                        absolute inset-0 rounded-t-lg transition-opacity duration-75
+                        pointer-events-none absolute inset-0 rounded-t-lg transition-opacity duration-75
                         ${isPressed 
                           ? 'bg-yellow-400/40' 
                           : 'bg-linear-to-t from-yellow-400/20 to-transparent opacity-0 group-hover:opacity-100'
@@ -413,9 +353,10 @@ export default function HeroSection() {
                       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-yellow-400/60 opacity-0 group-hover:opacity-100 transition-opacity font-mono whitespace-nowrap">
                         {note}
                       </div>
-                    </motion.div>
+                    </motion.button>
                   )
                 })}
+              </div>
               </div>
             </div>
           </motion.div>

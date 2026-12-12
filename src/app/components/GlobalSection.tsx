@@ -1,9 +1,7 @@
-//eslint-disable-next-line @typescript-eslint/consistent-type-imports 
 'use client'
 
 import { motion } from 'framer-motion'
 import { MapPin, Music, Award, Users } from 'lucide-react'
-import Image from 'next/image'
 
 // Target countries for NRI Tamilian community
 const countries = [
@@ -19,13 +17,13 @@ const countries = [
 
 export default function GlobalSection() {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden bg-black">
+    <section className="section-space blue-depth relative overflow-hidden">
       {/* Subtle gradient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 to-black" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,191,36,0.03),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_52%,rgba(113,137,196,0.08),transparent_62%)]" />
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           
           {/* Left Content */}
           <motion.div
@@ -122,7 +120,7 @@ export default function GlobalSection() {
                 
                 {/* Quote */}
                 <blockquote className="text-white/80 text-lg md:text-xl italic mb-6">
-                  "இசை என்பது இறைவனின் மொழி"
+                  &quot;இசை என்பது இறைவனின் மொழி&quot;
                 </blockquote>
                 <p className="text-white/40 text-sm mb-8">
                   Music is the language of the divine

@@ -1,11 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Star, Quote, Calendar, MapPin, Filter, ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { Star, Quote, Calendar, Filter, ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
 
 interface Review {
   id: number
@@ -76,22 +73,18 @@ export default function ReviewsPage() {
   if (loading) {
     return (
       <main className="min-h-screen bg-black">
-        <Header />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="w-12 h-12 border-4 border-yellow-400/30 border-t-yellow-400 rounded-full animate-spin mx-auto mb-4" />
             <p className="text-white/40">Loading reviews...</p>
           </div>
         </div>
-        <Footer />
       </main>
     )
   }
 
   return (
     <main className="min-h-screen bg-black">
-      <Header />
-
       {/* Hero Section */}
       <section className="relative pt-32 pb-12 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,191,36,0.05),transparent_50%)]" />
@@ -180,7 +173,7 @@ export default function ReviewsPage() {
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-3">
                           {review.photo ? (
-                            <img src={review.photo} alt={review.name} className="w-10 h-10 rounded-full object-cover" />
+                            <Image src={review.photo} alt={review.name} width={40} height={40} unoptimized className="w-10 h-10 rounded-full object-cover" />
                           ) : (
                             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400/20 to-yellow-600/20 flex items-center justify-center">
                               <span className="text-yellow-400 font-bold text-sm">{review.name.charAt(0).toUpperCase()}</span>
@@ -242,7 +235,6 @@ export default function ReviewsPage() {
         </div>
       </div>
 
-      <Footer />
     </main>
   )
 }

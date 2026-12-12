@@ -14,33 +14,39 @@ const features = [
     icon: Globe,
     title: 'Global Student Portal',
     description: 'Learn from anywhere through interactive online classes and resources',
-    color: 'from-blue-400 to-blue-500',
+    color: 'from-yellow-400 to-yellow-500',
   },
   {
     icon: Award,
     title: 'Certified Excellence',
     description: '20+ years of musical excellence and student success stories',
-    color: 'from-purple-400 to-purple-500',
+    color: 'from-yellow-400 to-yellow-500',
   },
   {
     icon: Clock,
     title: 'Flexible Scheduling',
     description: 'Pause, resume, or adjust your learning pace as needed',
-    color: 'from-green-400 to-green-500',
+    color: 'from-yellow-400 to-yellow-500',
   },
   {
     icon: Users,
     title: 'Personal Attention',
     description: 'Small class sizes for focused learning and growth',
-    color: 'from-red-400 to-red-500',
+    color: 'from-yellow-400 to-yellow-500',
+  },
+  {
+    icon: Video,
+    title: 'Student Showcases',
+    description: 'Build confidence through recitals, ensembles, and recorded performances',
+    color: 'from-yellow-400 to-yellow-500',
   },
 ]
 
 export default function FeaturesSection() {
   return (
-    <section className="relative py-32 overflow-hidden">
+    <section className="section-space blue-depth relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-linear-to-b from-black via-black to-gray-900" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#090a0d]/65 via-[#090a0d]/75 to-[#090a0d]/35" />
       
       {/* Piano key pattern */}
       <div className="absolute inset-0 piano-key-pattern opacity-10" />
@@ -51,7 +57,7 @@ export default function FeaturesSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-12 md:mb-14"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Why Choose{' '}
@@ -66,7 +72,7 @@ export default function FeaturesSection() {
         </motion.div>
 
         {/* Features grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-5 md:gap-6">
           {features.map((feature, index) => (
             <motion.div
               key={index}
@@ -74,20 +80,20 @@ export default function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group relative"
+              className="group relative h-full"
             >
               {/* Card */}
-              <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-500 hover:scale-105">
+              <div className="relative flex h-full min-h-[236px] flex-col bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-7 hover:bg-white/10 hover:border-yellow-400/30 transition-colors duration-300">
                 {/* Icon with gradient */}
                 <div className={`w-16 h-16 rounded-2xl bg-linear-to-br ${feature.color} p-4 mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <feature.icon className="w-full h-full text-white" />
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-bold text-white mb-3">
+                <h3 className="min-h-7 text-xl font-bold text-white mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-white/60 leading-relaxed">
+                <p className="flex-1 text-white/60 leading-relaxed">
                   {feature.description}
                 </p>
 

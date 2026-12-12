@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 export default function CTASection() {
   return (
-    <section className="relative py-32 overflow-hidden">
+    <section className="section-space blue-depth-reverse relative overflow-hidden">
       {/* Background with piano keys */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-linear-to-br from-black via-gray-900 to-black" />
@@ -14,8 +14,7 @@ export default function CTASection() {
       </div>
 
       {/* Glowing orbs */}
-      <div className="absolute top-0 left-1/4 w-64 h-64 bg-yellow-400/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-yellow-400/10 rounded-full blur-3xl" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(113,137,196,0.12),transparent_58%)]" />
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
@@ -50,13 +49,12 @@ export default function CTASection() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/register"
-              className="group relative px-8 py-4 bg-yellow-400 text-black font-semibold rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(251,191,36,0.5)]"
+              className="brand-button group relative px-8 py-4 font-semibold rounded-xl"
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
                 Begin Your Journey
                 <ArrowRight className="group-hover:translate-x-2 transition-transform" />
               </span>
-              <div className="absolute inset-0 bg-linear-to-r from-yellow-400 to-yellow-300 opacity-0 group-hover:opacity-100 transition-opacity" />
             </Link>
 
             <Link

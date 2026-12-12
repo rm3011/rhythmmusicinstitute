@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   keywords: [
     'Rhythm Music Institute',
+    'rhythm music institute',
     'music classes near me',
     'piano classes near me',
     'guitar classes near me',
@@ -279,7 +280,7 @@ export default function RootLayout({
             <div className="w-16 h-16 border-4 border-yellow-400/30 border-t-yellow-400 rounded-full animate-spin" />
           </div>
         }>
-          <main className="pt-20">
+          <main>
             {children}
           </main>
         </Suspense>

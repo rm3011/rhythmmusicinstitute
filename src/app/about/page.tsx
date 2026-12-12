@@ -12,11 +12,11 @@ export default function AboutPage() {
           Coming Soon
         </h1>
         <p className="text-white/60 mb-8 max-w-md">
-          We're crafting something amazing for you. Stay tuned!
+          We&apos;re crafting something amazing for you. Stay tuned!
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-yellow-400 text-black font-semibold rounded-xl hover:bg-yellow-300 transition-all"
+          className="brand-button inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-xl"
         >
           <ArrowLeft size={18} />
           Return Home

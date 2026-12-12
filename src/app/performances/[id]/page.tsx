@@ -2,8 +2,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, Eye, ExternalLink } from 'lucide-react'
-import Header from '../../components/Header'
-import Footer from '../../components/Footer'
 
 interface VideoPageProps {
   params: Promise<{ id: string }>
@@ -62,8 +60,6 @@ export default async function VideoPage({ params }: VideoPageProps) {
   
   return (
     <main className="min-h-screen bg-black">
-      <Header />
-      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
         {/* Back Button */}
         <Link 
@@ -113,7 +109,7 @@ export default async function VideoPage({ params }: VideoPageProps) {
         <div className="flex gap-4">
           <Link
             href="/register"
-            className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-300 transition-all"
+            className="brand-button px-6 py-3 font-semibold rounded-lg"
           >
             Start Your Journey
           </Link>
@@ -128,7 +124,6 @@ export default async function VideoPage({ params }: VideoPageProps) {
         </div>
       </div>
       
-      <Footer />
     </main>
   )
 }
